@@ -77,6 +77,7 @@ namespace Pulumi.MySql
         /// Deprecated alias of `PlaintextPassword`, whose value is *stored as plaintext in state*. Prefer to use `PlaintextPassword` instead, which stores the password as an unsalted hash. Conflicts with `AuthPlugin`.
         /// </summary>
         [Output("password")]
+        [Obsolete(@"Please use PlaintextPassword instead")]
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
