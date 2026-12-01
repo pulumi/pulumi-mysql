@@ -12,7 +12,7 @@ The Mysql provider is available as a package in all Pulumi languages:
 * JavaScript/TypeScript: [`@pulumi/mysql`](https://www.npmjs.com/package/@pulumi/mysql)
 * Python: [`pulumi-mysql`](https://pypi.org/project/pulumi-mysql/)
 * Go: [`github.com/pulumi/pulumi-mysql/sdk/v3/go/mysql`](https://github.com/pulumi/pulumi-mysql)
-* .NET: [`Pulumi.Mysql`](https://www.nuget.org/packages/Pulumi.Mysql)
+* .NET: [`Pulumi.MySql`](https://www.nuget.org/packages/Pulumi.MySql)
 * Java: [`com.pulumi/mysql`](https://central.sonatype.com/artifact/com.pulumi/mysql)
 
 ## Overview
@@ -26,22 +26,14 @@ Use the navigation to the left to read about the available resources.
 
 The following is a minimal example:
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    mysql:endpoint:
-        value: my-database.example.com:3306
-    mysql:password:
-        value: app-password
-    mysql:username:
-        value: app-user
-
+```bash
+pulumi config set mysql:endpoint my-database.example.com:3306
+pulumi config set mysql:username app-user
+pulumi config set mysql:password app-password
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as mysql from "@pulumi/mysql";
@@ -52,20 +44,6 @@ const app = new mysql.Database("app", {name: "my_awesome_app"});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    mysql:endpoint:
-        value: my-database.example.com:3306
-    mysql:password:
-        value: app-password
-    mysql:username:
-        value: app-user
-
-```
-
 ```python
 import pulumi
 import pulumi_mysql as mysql
@@ -76,20 +54,6 @@ app = mysql.Database("app", name="my_awesome_app")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    mysql:endpoint:
-        value: my-database.example.com:3306
-    mysql:password:
-        value: app-password
-    mysql:username:
-        value: app-user
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -110,20 +74,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    mysql:endpoint:
-        value: my-database.example.com:3306
-    mysql:password:
-        value: app-password
-    mysql:username:
-        value: app-user
-
-```
-
 ```go
 package main
 
@@ -149,20 +99,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    mysql:endpoint:
-        value: my-database.example.com:3306
-    mysql:password:
-        value: app-password
-    mysql:username:
-        value: app-user
-
-```
-
-```yaml
 resources:
   # Create a Database
   app:
@@ -173,20 +109,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    mysql:endpoint:
-        value: my-database.example.com:3306
-    mysql:password:
-        value: app-password
-    mysql:username:
-        value: app-user
-
-```
-
 ```java
 package generated_program;
 
@@ -244,22 +166,14 @@ This provider can be used in conjunction with other resources that create
 MySQL servers. For example, `awsDbInstance` is able to create MySQL
 servers in Amazon's RDS service.
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    mysql:endpoint:
-        value: 'TODO: "${aws_db_instance.default.endpoint}"'
-    mysql:password:
-        value: 'TODO: "${aws_db_instance.default.password}"'
-    mysql:username:
-        value: 'TODO: "${aws_db_instance.default.username}"'
-
+```bash
+pulumi config set mysql:endpoint <value>
+pulumi config set mysql:username <value>
+pulumi config set mysql:password <value>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as aws from "@pulumi/aws";
@@ -281,20 +195,6 @@ const app = new mysql.Database("app", {name: "another_db"});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    mysql:endpoint:
-        value: 'TODO: "${aws_db_instance.default.endpoint}"'
-    mysql:password:
-        value: 'TODO: "${aws_db_instance.default.password}"'
-    mysql:username:
-        value: 'TODO: "${aws_db_instance.default.username}"'
-
-```
-
 ```python
 import pulumi
 import pulumi_aws as aws
@@ -315,20 +215,6 @@ app = mysql.Database("app", name="another_db")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    mysql:endpoint:
-        value: 'TODO: "${aws_db_instance.default.endpoint}"'
-    mysql:password:
-        value: 'TODO: "${aws_db_instance.default.password}"'
-    mysql:username:
-        value: 'TODO: "${aws_db_instance.default.username}"'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -362,20 +248,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    mysql:endpoint:
-        value: 'TODO: "${aws_db_instance.default.endpoint}"'
-    mysql:password:
-        value: 'TODO: "${aws_db_instance.default.password}"'
-    mysql:username:
-        value: 'TODO: "${aws_db_instance.default.username}"'
-
-```
-
 ```go
 package main
 
@@ -415,20 +287,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    mysql:endpoint:
-        value: 'TODO: "${aws_db_instance.default.endpoint}"'
-    mysql:password:
-        value: 'TODO: "${aws_db_instance.default.password}"'
-    mysql:username:
-        value: 'TODO: "${aws_db_instance.default.username}"'
-
-```
-
-```yaml
 resources:
   # Create a database server
   default:
@@ -450,20 +308,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    mysql:endpoint:
-        value: 'TODO: "${aws_db_instance.default.endpoint}"'
-    mysql:password:
-        value: 'TODO: "${aws_db_instance.default.password}"'
-    mysql:username:
-        value: 'TODO: "${aws_db_instance.default.username}"'
-
-```
-
 ```java
 package generated_program;
 
